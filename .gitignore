@@ -1,0 +1,18 @@
+# Data files (too large for GitHub)
+data/city_hour.csv
+data/station_hour.csv
+data/station_day.csv
+data/city_day.csv
+data/station_hour.csv
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.env
+
+# VS Code
+.vscode/
+
+# Models are large — we'll handle separately
+data/lstm_model.pth
