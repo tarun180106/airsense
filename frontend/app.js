@@ -1,4 +1,4 @@
-const API = 'http://127.0.0.1:8000';
+const API = 'https://airsense-km78.onrender.com';
 let forecastChart = null;
 
 function getStatus(pm25) {

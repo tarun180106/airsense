@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AirSense — Bengaluru Air Intelligence</title>
+  <link rel="stylesheet" href="style.css"/>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+  <div class="bg-grid"></div>
+
+  <header>
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-dot"></span>
+        AirSense
+        <span class="logo-badge">BETA</span>
+      </div>
+      <nav>
+        <a href="#forecast">Forecast</a>
+        <a href="#health">Health Risk</a>
+        <a href="#explain">Insights</a>
+      </nav>
+      <div class="header-status">
+        <span class="pulse"></span>
+        <span>Live Model</span>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-tag">Bengaluru · PM2.5 Forecasting Engine</div>
+    <h1>Air Quality<br/><span class="hero-accent">Intelligence</span></h1>
+    <p>Machine learning predictions with explainable AI — know what's coming and why.</p>
+
+    <div class="date-row">
+      <div class="date-input-wrap">
+        <span class="date-icon">📅</span>
+        <input type="date" id="datePicker"
+               min="2019-01-01" max="2020-07-01"
+               value="2019-06-15"/>
+      </div>
+      <button class="btn-primary" onclick="loadAll()">
+        Analyse <span class="btn-arrow">→</span>
+      </button>
+    </div>
+
+    <div class="hero-cards">
+      <div class="hero-card">
+        <div class="hero-card-label">Current PM2.5</div>
+        <div class="hero-card-value" id="aqi-value">--</div>
+        <div class="hero-card-unit">µg/m³</div>
+      </div>
+      <div class="hero-card">
+        <div class="hero-card-label">Air Status</div>
+        <div class="hero-card-value" id="aqi-status" style="font-size:1.4rem">--</div>
+        <div class="hero-card-unit">WHO threshold: 15 µg/m³</div>
+      </div>
+      <div class="hero-card">
+        <div class="hero-card-label">Model Accuracy</div>
+        <div class="hero-card-value" style="color:#34d399">3.99</div>
+        <div class="hero-card-unit">MAE µg/m³ · XGBoost</div>
+      </div>
+    </div>
+  </section>
+
+  <main>
+
+    <section class="card" id="forecast">
+      <div class="card-header">
+        <div>
+          <div class="card-title">24-Hour Forecast</div>
+          <div class="card-sub">Predicted PM2.5 · hourly resolution</div>
+        </div>
+        <div class="who-badge">WHO limit: 15 µg/m³</div>
+      </div>
+      <div class="chart-wrap">
+        <canvas id="forecastChart"></canvas>
+      </div>
+    </section>
+
+    <section class="card" id="health">
+      <div class="card-header">
+        <div>
+          <div class="card-title">Health Risk Assessment</div>
+          <div class="card-sub">Same PM2.5 — different impact by group</div>
+        </div>
+      </div>
+      <div class="risk-grid" id="risk-grid">
+        <div class="skeleton"></div>
+        <div class="skeleton"></div>
+        <div class="skeleton"></div>
+        <div class="skeleton"></div>
+      </div>
+    </section>
+
+    <div class="two-col">
+
+      <section class="card" id="explain">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Why This Prediction?</div>
+            <div class="card-sub">SHAP feature attribution</div>
+          </div>
+        </div>
+        <div class="shap-list" id="shap-container">
+          <div class="skeleton"></div>
+          <div class="skeleton"></div>
+          <div class="skeleton"></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Model Info</div>
+            <div class="card-sub">Pipeline overview</div>
+          </div>
+        </div>
+        <div class="model-info">
+          <div class="info-row">
+            <span class="info-label">Algorithm</span>
+            <span class="info-val">XGBoost</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Training data</span>
+            <span class="info-val">2015 – 2019</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Test data</span>
+            <span class="info-val">2019 – 2020</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Features</span>
+            <span class="info-val">29 engineered</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">MAE</span>
+            <span class="info-val accent">3.99 µg/m³</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">vs Baseline</span>
+            <span class="info-val accent">60% better</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Explainability</span>
+            <span class="info-val">SHAP TreeExplainer</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Data source</span>
+            <span class="info-val">CPCB India</span>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-logo">AirSense</div>
+      <div class="footer-links">
+        <a href="http://127.0.0.1:8000/docs" target="_blank">API Docs</a>
+        <a href="#">GitHub</a>
+      </div>
+      <div class="footer-note">Built with XGBoost · SHAP · FastAPI · CPCB Data</div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
